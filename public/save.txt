@@ -1,0 +1,12 @@
+<tr><td><strong>Name of Property Owner(s)<br>सपित्त क मािलक का नाम</strong></td><td><%= '' %></td></tr>
+<tr><td><strong>Construction Stage<br>िनमाण चरण</strong></td><td><%= '' %></td></tr>
+<tr><td><strong>If it is case of Property Purchase<br>अगर यह सपित्त खरीद का मामला ह</strong></td><td><%= is_property_purchase %></td></tr>
+
+<tr><td><strong>Name of Bank<br>बक का नाम</strong></td><td><%= bank_name %></td></tr>
+<tr><td><strong>Account Number<br>खाता सख्या</strong></td><td><%= account_number %></td></tr>
+<tr><td><strong>Name<br>नाम</strong></td><td><%= name %></td></tr>
+<tr><td><strong>Contact No<br>सपक क्रमाक</strong></td><td><%= contact_number %></td></tr>
+<tr><td><strong>Relation<br>सबध</strong></td><td><%= relation %></td></tr>
+<tr><td><strong>Relationship with any directors/senior officers of the Company<br>कपनी क िकसी भी िनदशक/वरष्ठ अिधकारयो क साथ सबध</strong></td><td><%= relation_with_directors %></td></tr>
+<tr><td><strong>Name of Director/senior officer<br>िनदशक/वरष्ठ अिधकारी का नाम</strong></td><td><%= director_name %></td></tr>
+<tr><td><strong>Name of Branch<br>शाखा का नाम</strong></td><td><%= branch_name %></td></tr>

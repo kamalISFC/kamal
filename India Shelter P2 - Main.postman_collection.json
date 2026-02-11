@@ -1,0 +1,366 @@
+{
+	"info": {
+		"_postman_id": "e80239e1-8ce2-405a-be98-678832658c6b",
+		"name": "India Shelter P2 - Main",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27466525"
+	},
+	"item": [
+		{
+			"name": "Get All Lead",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8001/api/lead/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"lead",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Property Details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8001/api/personal/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"personal",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All References",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8001/api/reference/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"reference",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get References By Lead",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8001/api/reference/by-lead/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"reference",
+						"by-lead",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Property By Lead",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8001/api/personal/by-lead/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"personal",
+						"by-lead",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Lead By Id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8001/api/lead/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"lead",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Reference By Id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8001/api/reference/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"reference",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Property By Id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8001/api/personal/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"personal",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Lead",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8001/api/lead/add/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"lead",
+						"add",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Reference",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lead_id\": 1,  \n\n    \"reference_1_type\": \"Type1\",\n    \"reference_1_full_name\": \"John Doe\",\n    \"reference_1_phone_number\": \"1234567890\",\n    \"reference_1_address\": \"123 Main St\",\n    \"reference_1_pincode\": \"123456\",\n    \"reference_1_city\": \"CityName\",\n    \"reference_1_state\": \"StateName\",\n    \"reference_1_email\": \"john@example.com\",\n\n    \"reference_2_type\": \"Type2\",\n    \"reference_2_full_name\": \"Jane Smith\",\n    \"reference_2_phone_number\": \"0987654321\",\n    \"reference_2_address\": \"456 Secondary St\",\n    \"reference_2_pincode\": \"654321\",\n    \"reference_2_city\": \"AnotherCityName\",\n    \"reference_2_state\": \"AnotherStateName\",\n    \"reference_2_email\": \"jane@example.com\",\n\n    \"extra_params\": {\n        \"key\": \"value\",\n        \"another_key\": \"another_value\"\n    }\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8001/api/reference/add/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"reference",
+						"add",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Property",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lead_id\": 1,  // Optional: The ID of the associated Lead. If not provided, it will be null.\n\n    \"property_identification_is\": \"Property123\",\n    \"property_value_estimate\": \"1000000\",\n    \"owner_name\": \"John Doe\",\n    \"plot_house_flat\": \"Flat 101, Building A\",\n    \"project_society_colony\": \"Prestige Heights\",\n    \"pincode\": 123456,\n    \"city\": \"CityName\",\n    \"state\": \"StateName\",\n    \"geo_lat\": \"19.0760\",\n    \"geo_long\": \"72.8777\",\n\n    \"extra_params\": {\n        \"key\": \"value\",\n        \"another_key\": \"another_value\"\n    }\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8001/api/personal/add/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"personal",
+						"add",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Lead",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lo_id\": 321,\n    \"lo_branch\": \"NYC Branch\",\n    \"loan_type\": \"Home Loan\",\n    \"purpose_of_loan\": \"Purchase\",\n    \"property_type\": \"Residential\",\n    \"otp\": 7890,\n    \"otp_send_on\": \"2023-08-27T12:34:56Z\",\n    \"otp_fail_count\": 0,\n    \"otp_fail_release\": \"2023-08-27T13:34:56Z\",\n    \"otp_meta\": \"Some metadata about OTP\",\n    \"otp_template\": \"Your OTP is {{otp}}\",\n    \"is_mobile_verified\": false,\n    \"bre_eligibility\": \"Eligible\",\n    \"geo_lat\": \"40.730610\",\n    \"geo_long\": \"-73.935242\",\n    \"applied_amount\": \"500000\",\n    \"extra_params\": {\n        \"key1\": \"value1\",\n        \"key2\": \"value2\"\n    },\n    \"extra_1\": \"Extra data 1\",\n    \"extra_2\": \"Extra data 2\",\n    \"extra_3\": \"Extra data 3\",\n    \"extra_4\": \"Extra data 4\",\n    \"extra_5\": \"Extra data 5\",\n    \"extra_6\": \"Extra data 6\",\n    \"extra_7\": \"Extra data 7\",\n    \"extra_8\": \"Extra data 8\",\n    \"extra_9\": \"Extra data 9\",\n    \"extra_10\": \"Extra data 10\",\n    \"extra_11\": \"Extra data 11\",\n    \"extra_12\": \"Extra data 12\",\n    \"extra_13\": \"Extra data 13\",\n    \"extra_14\": \"Extra data 14\",\n    \"extra_15\": \"Extra data 15\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8001/api/lead/edit/3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"lead",
+						"edit",
+						"3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Reference",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lead_id\": 1,  \n\n    \"reference_1_type\": \"Type3\",\n    \"reference_1_full_name\": \"John Doe\",\n    \"reference_1_phone_number\": \"1234567890\",\n    \"reference_1_address\": \"123 Main St\",\n    \"reference_1_pincode\": \"123456\",\n    \"reference_1_city\": \"CityName\",\n    \"reference_1_state\": \"StateName\",\n    \"reference_1_email\": \"john@example.com\",\n\n    \"reference_2_type\": \"Type2\",\n    \"reference_2_full_name\": \"Jane Smith\",\n    \"reference_2_phone_number\": \"0987654321\",\n    \"reference_2_address\": \"456 Secondary St\",\n    \"reference_2_pincode\": \"654321\",\n    \"reference_2_city\": \"AnotherCityName\",\n    \"reference_2_state\": \"AnotherStateName\",\n    \"reference_2_email\": \"jane@example.com\",\n\n    \"extra_params\": {\n        \"key\": \"value\",\n        \"another_key\": \"another_value\"\n    }\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8001/api/reference/edit/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"reference",
+						"edit",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Property",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lead_id\": 1,  // Optional: The ID of the associated Lead. If not provided, it will be null.\n\n    \"property_identification_is\": \"TEST\",\n    \"property_value_estimate\": \"1000000\",\n    \"owner_name\": \"John Doe\",\n    \"plot_house_flat\": \"Flat 101, Building A\",\n    \"project_society_colony\": \"Prestige Heights\",\n    \"pincode\": 123456,\n    \"city\": \"CityName\",\n    \"state\": \"StateName\",\n    \"geo_lat\": \"19.0760\",\n    \"geo_long\": \"72.8777\",\n\n    \"extra_params\": {\n        \"key\": \"value\",\n        \"another_key\": \"another_value\"\n    }\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8001/api/personal/edit/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"api",
+						"personal",
+						"edit",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

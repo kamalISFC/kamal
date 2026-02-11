@@ -1,0 +1,70 @@
+﻿Sr.,Emp Code,First Name,Middle Name,Last Name,Mobile No.,Role,Branch,Department,Date of Birth,username,loimage
+1,ISFC7493,Devanand Vijaykumar Bajad,,Mishra,9420186849,Branch Manager,Amravati-1,Sales,25-Jun-78,9420186849,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+2,ISFC3077,Brijesh Kewat,,,9782900866,Branch Manager,Kota-2,Sales,9-Aug-92,9782900866,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+3,KOT3606,Nand lal Suman,,,9024077859,Branch Manager,Jhalawar-1,Sales,6-Aug-84,9024077859,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+4,ISFC9484,Tushar,,,9758677776,Branch Manager,Delhi-7,Sales,19-Sep-92,9758677776,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+5,ISFC4758,Kiran Suresh Devkate,,,9850430021,Branch Manager,Aurangabad-1,Sales,1-Oct-90,9850430021,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+6,ISFC8648,Maharaj Singh,,,9982964569,Branch Manager,Beawar-2,Sales,5-Aug-88,9982964569,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+7,ISFC5378,Ankit Bhargav,,,8005595435,Branch Manager,Didwana-1,Sales,5-Jul-95,8005595435,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+8,ISFC7244,Ankit Mehta,,,9719073267,Branch Manager,Mathura-1,Sales,6-Sep-85,9719073267,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+9,ISFC8827,Mohd Arif Fahim,,,9927124675,Branch Manager,Meerut-1,Sales,20-Jun-82,9927124675,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+10,ISFC5026,Satyendra Kumar Singh,,,9250002461,Branch Manager,Delhi-11,Sales,3-May-83,9250002461,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+11,ISFC8974,V Dhandapani,,,9123575022,Branch Manager,Kanchipuram-1,Sales,26-Apr-97,9123575022,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+12,ISFC2072,Rameshwar Lal,,,7891879832,Branch Manager,Ajmer-2,Sales,2-May-95,7891879832,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+13,ISFC8749,Yogender,,,9873476182,Branch Manager,Delhi-6,Sales,23-Dec-92,9873476182,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+14,ISFC8434,Indrajit kumar,,,9891581725,Branch Manager,Delhi-5,Sales,15-Jun-95,9891581725,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+15,ISFC8368,Shobhit Srivastava,,,9919766658,Branch Manager,Lucknow-2,Sales,25-Jul-88,9919766658,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+16,ISFC10698,Aashish Bhati,,,9799996205,Branch Manager,Beawar-1,Sales,19-Feb-93,9799996205,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+17,ISFC8907,Aditya Kumar,,,9910240107,Branch Manager,Noida-1,Sales,5-Oct-88,9910240107,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+18,ISFC14637,Bintu,,,8607651976,Branch Manager,Bhiwani-1,Sales,16-Jan-96,8607651976,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+19,ISFC10535,Amol Mahadeorao Range,,,9403000103,Branch Manager,Amravati-2,Sales,17-Jun-82,9403000103,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+20,ISFC14737,Neeraj Jha,,,9953721872,Branch Manager,Faridabad-3,Sales,10-Nov-92,9953721872,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+21,ISFC13409,Ravindra Pal,,,8126241998,Branch Manager,Agra-2,Sales,19-Aug-82,8126241998,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+22,ISFC4703,Ravi Shankar Tiwari,,,8707565663,Branch Manager,Lucknow-1,Sales,28-Feb-90,8707565663,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+23,ISFC5288,Rajendra Choudhary,,,9928424896,Branch Manager,Asind-1,Sales,2-Jul-95,9928424896,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+24,ISFC6163,Jagjeet Singh,,,9992003337,Branch Manager,Hisar-1,Sales,31-Aug-83,9992003337,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+25,ISFC6343,Sunil Kumar Umariya,,,8233345741,Branch Manager,Ajmer-1,Sales,19-Sep-93,8233345741,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+26,ISFC11079,Abhay Kumar Paswan,,,8709284735,Branch Manager,Delhi-2,Sales,20-Apr-94,8709284735,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+27,ISFC9243,Nand Bhanwar Bareth,,,9799321583,Branch Manager,Kekri-1,Sales,20-Oct-89,9799321583,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+28,ISFC14484,Amit Kumar,,,9729293591,Branch Manager,Kaithal-1,Sales,10-Apr-94,9729293591,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+29,ISFC15047,Pummy Rana,,,7909053571,Branch Manager,Noida-3,Sales,30-Sep-95,7909053571,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+30,ISFC7533,Annu Kanwar Ranawat,,,9649990766,Branch Manager,Bijaynagar-2,Sales,12-Apr-93,9649990766,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+31,ISFC4754,Bhanu Pratap Singh Rajput,,,8696365114,Branch Manager,Bundi-1,Sales,16-Nov-96,8696365114,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+32,ISFC6995,Priyabrat,,,9540305744,Branch Manager,Delhi-4,Sales,8-Aug-90,9540305744,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+33,ISFC5271,Pushpendra Kumar Gauttam,,,7976932218,Branch Manager,Baran-1,Sales,15-Nov-90,7976932218,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+34,ISFC8773,Gurudev S,,,9962851937,Branch Manager,Chengalpattu-1,Sales,24-Nov-91,9962851937,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+35,ISFC11294,Jatin Goyal,,,9582935857,Branch Manager,Faridabad-2,Sales,23-Apr-95,9582935857,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+36,ISFC249,Sumit Sangela,,,9571414980,Branch Manager,Bijaynagar-1,Sales,17-Apr-88,9571414980,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+37,ISFC7328,Udutha Chinna Rayudu,,,8309536883,Branch Manager,Nalgonda-1,Sales,3-Jun-94,8309536883,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+38,ISFC7419,Ganesh Madhav Jarare,,,9049489171,Branch Manager,Aurangabad-2,Sales,19-Sep-93,9049489171,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+39,ISFC10388,Hitesh,,,9971246575,Branch Manager,Faridabad-1,Sales,9-Nov-80,9971246575,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+40,ISFC8639,Sandip Chauhan,,,8800404846,Branch Manager,Gurugram-1,Sales,6-Sep-87,8800404846,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+41,ISFC15050,Karani Singh,,,8290504694,Branch Manager,Degana-1,Sales,30-Nov-93,8290504694,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+42,ISFC10280,Sanjeev Kumar,,,9990834001,Branch Manager,Ghaziabad-1,Sales,12-Apr-83,9990834001,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+43,ISFC5012,Mukund Kumar,,,7840051499,Branch Manager,Delhi-3,Sales,12-Aug-95,7840051499,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+44,ISFC14796,Vinay Kumar,,,9953676069,Branch Manager,Noida-6,Sales,26-Jan-88,9953676069,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+45,ISFC3850,Trimurthy D,,,8553389694,Branch Manager,Hoskote-1,Sales,5-Jun-92,8553389694,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+46,ISFC2087,Mahendra Kumar,,,8949340044,Branch Manager,Kota-1,Sales,3-Oct-94,8949340044,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+47,ISFC13317,Sanjay Kumar,,,7902048248,Branch Manager,Noida-4,Sales,30-Jun-86,7902048248,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+48,ISFC13350,Prahlad Nagar,,,9587009432,Branch Manager,Chhabra-1,Sales,2-Jul-90,9587009432,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+49,ISFC9601,Dheeraj Patidar,,,9252894288,Branch Manager,Bhawani Mandi-1,Sales,2-Jan-88,9252894288,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+50,ISFC15381,Harish Kumar Garg,,,9694288252,Branch Manager,Deoli-1,Sales,15-Feb-90,9694288252,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+51,ISFC13144,Sonu,,,9813486950,Branch Manager,Hisar-2,Sales,27-Jun-94,9813486950,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+52,ISFC12152,Elamaran Mani,,,9524507050,Branch Manager,Cheyyur-1,Sales,27-Dec-89,9524507050,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+53,ISFC15094,Alok kumar,,,9136894480,Branch Manager,Dadri-1,Sales,1-Mar-89,9136894480,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+54,ISFC6439,Mahendra Khatik,,,9413912122,Branch Manager,Shahpura Bhilwara-1,Sales,11-Sep-97,9413912122,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+55,ISFC11325,Akshay Singh,,,9602311092,Branch Manager,Merta City-1,Sales,2-Feb-95,9602311092,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+56,ISFC10110,Rahul Kumar,,,8375989490,Branch Manager,Noida-5,Sales,20-Aug-92,8375989490,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+57,ISFC11324,Rajeev Saini,,,9555789766,Branch Manager,Aligarh-1,Sales,1-Jan-89,9555789766,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+58,ISFC15482,Pushpendra Pal Singh,,,8979864796,Branch Manager,Aligarh-2,Sales,10-Aug-95,8979864796,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+59,ISFC12393,Dharam Pal,,,9971020032,Branch Manager,Narnaul-1,Sales,10-Jun-75,9971020032,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+60,ISFC13701,Satyam jha,,,8285478962,Branch Manager,Delhi-9,Sales,10-Nov-95,8285478962,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+61,ISFC8635,Praveenkumar Kariyappanavar,,,7204823370,Branch Manager,Mulbagal-1,Sales,12-Dec-98,7204823370,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+62,ISFC10279,Murari Yadav,,,8826802999,Branch Manager,Delhi-8,Sales,5-Jul-76,8826802999,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+63,ISFC9372,Gopagoni Ashok,,,9505451530,Branch Manager,Devarakonda-1,Sales,3-Jun-95,9505451530,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+64,ISFC9658,Nelapatla Sreekanth,,,9573521400,Branch Manager,Haliya-1,Sales,11-Apr-92,9573521400,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+65,ISFC16666,Rakesh Kumar,,,8868003389,Branch Manager,Agra-1,Sales,10-Oct-87,8868003389,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+66,ISFC4090,Santosh jha,,,7678457116,Branch Manager,Noida-2,Sales,5-Dec-91,7678457116,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+67,ISFC12712,Joginder Singh,,,9066000411,Branch Manager,Kurukshetra-1,Sales,25-Apr-96,9066000411,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+68,ISFC16002,Nikhil,,,7483000700,Branch Manager,Jagadhri-1,Sales,7-Aug-92,7483000700,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  
+69,ISFC15483,Chauhan Jigarbhai Ratilalbhai,,,7990133613,Branch Manager,Vadodara-2,Sales,30-Oct-95,7990133613,  https://itrust.indiashelter.in:6443/api/doc/get/ab19f6cc-ec8b-47e9-8329-05af61f877ef-tiger.jpg  

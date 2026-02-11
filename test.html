@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="markdown prose w-full break-words dark:prose-invert light">
+        <p>Thank you for providing the location of your configuration file. Let's create a tailored guide to temporarily
+            block the specified API endpoints for the domain <code>agile.indiashelter.in</code> using the given
+            configuration file.</p>
+        <hr>
+        <h2><strong>Temporarily Blocking Specific API Endpoints in Nginx for agile.indiashelter.in</strong></h2>
+        <h3><strong>Objective</strong></h3>
+        <p>To prevent access to specific API endpoints of <code>agile.indiashelter.in</code> by modifying the Nginx
+            configuration.</p>
+        <h3><strong>1. Backup Your Current Configuration</strong></h3>
+        <p>Before making any changes, always backup your existing Nginx configuration.</p>
+        <pre><div class="bg-black rounded-md mb-4"><div class="flex items-center relative text-gray-200 bg-gray-800 px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>bash</span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-bash">sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.backup
+    sudo cp /etc/nginx/sites-enabled/india-shelter /etc/nginx/sites-enabled/india-shelter.backup
+    </code></div></div></pre>
+        <h3><strong>2. Edit the Configuration File</strong></h3>
+        <p>Open the configuration file for <code>agile.indiashelter.in</code>:</p>
+        <pre><div class="bg-black rounded-md mb-4"><div class="flex items-center relative text-gray-200 bg-gray-800 px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>bash</span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-bash">sudo nano /etc/nginx/sites-enabled/india-shelter
+    </code></div></div></pre>
+        <h3><strong>3. Add a Block for the API Endpoints</strong></h3>
+        <p>Within the <code>server</code> block of your configuration, add the following location blocks to match the
+            provided endpoints:</p>
+        <pre><div class="bg-black rounded-md mb-4"><div class="flex items-center relative text-gray-200 bg-gray-800 px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>nginx</span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-nginx">location ~* ^/api/lead/(add|edit/.*|[0-9]+)?$ {
+        return 503;
+    }
+    </code></div></div></pre>
+        <p>This configuration uses a regular expression to match:</p>
+        <ul>
+            <li><code>/api/lead/</code></li>
+            <li><code>/api/lead/add</code></li>
+            <li><code>/api/lead/edit/{any number or character}</code></li>
+            <li><code>/api/lead/{any number}</code></li>
+        </ul>
+        <p>Clients trying to access these endpoints will receive a "Service Unavailable" HTTP response.</p>
+        <h3><strong>4. Custom Error Page (Optional)</strong></h3>
+        <p>To return a custom error page:</p>
+        <pre><div class="bg-black rounded-md mb-4"><div class="flex items-center relative text-gray-200 bg-gray-800 px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>nginx</span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-nginx">error_page 503 @maintenance;
+    location @maintenance {
+        rewrite ^(.*)$ /maintenance.html break;
+        root /path/to/your/error/pages;
+    }
+    </code></div></div></pre>
+        <p>Make sure you have a <code>maintenance.html</code> page in the specified directory.</p>
+        <h3><strong>5. Test and Reload Nginx</strong></h3>
+        <p>After editing the configuration:</p>
+        <pre><div class="bg-black rounded-md mb-4"><div class="flex items-center relative text-gray-200 bg-gray-800 px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>bash</span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-bash">sudo nginx -t
+    </code></div></div></pre>
+        <p>If the test is successful, reload Nginx:</p>
+        <pre><div class="bg-black rounded-md mb-4"><div class="flex items-center relative text-gray-200 bg-gray-800 px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>bash</span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-bash">sudo systemctl reload nginx
+    </code></div></div></pre>
+        <h3><strong>6. Verifying the Block</strong></h3>
+        <p>Use <code>curl</code> to test:</p>
+        <pre><div class="bg-black rounded-md mb-4"><div class="flex items-center relative text-gray-200 bg-gray-800 px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>bash</span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-bash">curl -I https://agile.indiashelter.in/api/lead/
+    </code></div></div></pre>
+        <p>You should get a 503 Service Unavailable response.</p>
+        <h3><strong>7. Reverting the Block</strong></h3>
+        <p>To unblock:</p>
+        <ol>
+            <li>Remove or comment out the added location block.</li>
+            <li>If you added a custom error page, you can also remove or comment it out.</li>
+            <li>Test and reload Nginx as before.</li>
+        </ol>
+        <h3><strong>Conclusion</strong></h3>
+        <p>You've now temporarily blocked specific API endpoints for <code>agile.indiashelter.in</code> using Nginx.
+            Always ensure you backup and test configurations after each change. If issues arise, consult the Nginx
+            documentation or get expert assistance.</p>
+        <hr>
+        <p>Please proceed with caution and adapt these guidelines according to your specific infrastructure and
+            requirements.</p>
+    </div>
+    
+</body>
+
+</html>

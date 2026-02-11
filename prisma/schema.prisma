@@ -1,0 +1,1422 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                              Int       @id @default(autoincrement())
+  username                        String    @unique
+  password                        String?
+  role                            String?   @default("Loan Officer")
+  first_name                      String?
+  middle_name                     String?
+  last_name                       String?
+  address                         String?
+  alternate_number                String?
+  otp                             Int?
+  otp_send_on                     DateTime?
+  otp_fail_count                  Int?
+  otp_fail_release                DateTime?
+  otp_meta                        String?
+  otp_template                    String?
+  is_mobile_verified              Boolean   @default(false)
+  comments                        String?
+  extra_params                    Json?
+  created_at                      DateTime  @default(now())
+  updated_at                      DateTime  @default(now()) @updatedAt
+  employee_code                   String?   @unique
+  is_active                       Boolean   @default(true)
+  mobile_number                   String?
+  sms_login_log                   Json?
+  branch                          String?
+  department                      String?
+  loimage                         String?
+  status                          String?
+  date_of_birth                   String?
+  is_lock                         Boolean   @default(true)
+  lock_message                    String?
+  password_set_on                 DateTime?
+  reset_password_otp              Int?
+  reset_password_otp_fail_count   Int?
+  reset_password_otp_fail_release DateTime?
+  reset_password_otp_log          Json?
+  reset_password_otp_meta         String?
+  reset_password_otp_send_on      DateTime?
+  reset_password_secret           String?
+  previous_passwords              Json?
+  password_fail_count             Int?      @default(0)
+  email                           String?   @unique
+  last_lead_time                  DateTime? @default(now())
+}
+
+model Session {
+  id             Int       @id @default(autoincrement())
+  token          String?
+  user_id        Int?
+  employee_code  String?
+  login_via      String?
+  logged_out_at  DateTime?
+  logout_via     String?
+  device_details String?
+  geo_lat        String?
+  geo_long       String?
+  extra_params   Json?
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @default(now()) @updatedAt
+  sms_logs       Json?
+}
+
+model PropertyDetail {
+  id                         Int      @id @default(autoincrement())
+  lead_id                    Int?
+  property_identification_is String?
+  property_value_estimate    String?
+  plot_house_flat            String?
+  project_society_colony     String?
+  city                       String?
+  state                      String?
+  geo_lat                    String?
+  geo_long                   String?
+  extra_params               Json?
+  created_at                 DateTime @default(now())
+  pincode                    Int?
+  updated_at                 DateTime @default(now()) @updatedAt
+  current_owner_name         String?
+  bm_status                  Boolean?
+  bm_remarks                 String?
+}
+
+model PersonalDetail {
+  id                                                        Int              @id @default(autoincrement())
+  applicant_type                                            String?
+  how_would_you_like_to_proceed                             String?
+  id_type                                                   String?
+  id_number                                                 String?
+  selected_address_proof                                    String?
+  address_proof_number                                      String?
+  first_name                                                String?
+  middle_name                                               String?
+  last_name                                                 String?
+  gender                                                    String?
+  date_of_birth                                             String?
+  mobile_number                                             String?
+  mother_name                                               String?
+  marital_status                                            String?
+  religion                                                  String?
+  preferred_language                                        String?
+  qualification                                             String?
+  email                                                     String?
+  extra_params                                              Json?
+  created_at                                                DateTime         @default(now())
+  email_otp                                                 Int?
+  email_otp_fail_count                                      Int?
+  email_otp_fail_release                                    DateTime?
+  email_otp_meta                                            String?
+  email_otp_send_on                                         DateTime?
+  email_otp_template                                        String?
+  is_email_verified                                         Boolean          @default(false)
+  is_existing_customer                                      Boolean          @default(false)
+  pre_approved_amount                                       String?
+  updated_at                                                DateTime         @default(now()) @updatedAt
+  applicant_id                                              Int?             @unique
+  is_pan_verified                                           String?
+  pan_aadhaarSeedingStatus                                  String?
+  pan_errorMessage                                          String?
+  pan_firstname                                             String?
+  pan_lastname                                              String?
+  pan_lastupdatedate                                        String?
+  pan_middlename                                            String?
+  pan_nameOncard                                            String?
+  pan_result                                                String?
+  pan_status                                                String?
+  pan_title                                                 String?
+  dl_response                                               Json?
+  voter_response                                            Json?
+  uan_response                                              Json?
+  dedupe_response                                           Json?
+  bre99_response                                            Json?
+  bre99_bureau_type                                         String?
+  Bureau_File_Bytes                                         String?
+  Bureau_requestXml                                         String?
+  Bureau_responseXml                                        String?
+  cibil_application_id                                      String?
+  cibil_doc_requestXml                                      String?
+  cibil_doc_responseXml                                     String?
+  cibil_document_id                                         String?
+  crif_contentXml                                           String?
+  crif_pre_contentXml                                       String?
+  crif_requestXml                                           String?
+  crif_responseXml                                          String?
+  account_aggregator_response_initiate_by_phone             Json?
+  account_aggregator_response_fetch_analytics_excel         Json?
+  account_aggregator_response_fetch_analytics_json          Json?
+  account_aggregator_response_get_excel_data_by_tracking_id Json?
+  account_aggregator_response_get_json_data_by_tracking_id  Json?
+  account_aggregator_response_get_pdf_data_by_tracking_id   Json?
+  account_aggregator_response_regenerate_redirection_api    Json?
+  account_aggregator_response_tracking_status               Json?
+  is_dl_verfied                                             Boolean          @default(false)
+  is_uan_verifed                                            Boolean          @default(false)
+  is_voter_verifed                                          Boolean          @default(false)
+  father_name                                               String?
+  spouse_name                                               String?
+  pan_data                                                  String?
+  cibil_s3_paths                                            Json?
+  bm_status                                                 Boolean?
+  bm_remarks                                                String?
+  UIDtokens                                                 String?
+  eKYC_last_attempt_datetime                                DateTime         @default(now())
+  eKYC_number_of_attempts                                   Int?             @default(0)
+  name_as_per_aadhar                                        String?
+  city_of_birth                                             String?
+  ckyc_number                                               String?
+  AA_fail_count                                             Int?
+  pan_response                                              Json?            @db.Json
+  dedupe_dump                                               Json?            @default("{}") @db.Json
+  caste                                                     String?
+  relation_with_main_applicant                              String?
+  differently_abled_status                                  String?
+  type_of_impairment                                        String?
+  percentage_of_impairment                                  String?
+  udid_number                                               String?
+score_me_response                                              Json?            @db.Json
+  
+}
+
+model AddressDetail {
+  id                               Int      @id @default(autoincrement())
+  current_type_of_residence        String?
+  current_flat_no_building_name    String?
+  current_street_area_locality     String?
+  current_town                     String?
+  current_landmark                 String?
+  current_pincode                  String?
+  current_city                     String?
+  current_state                    String?
+  current_no_of_year_residing      String?
+  additional_type_of_residence     String?
+  additional_flat_no_building_name String?
+  additional_street_area_locality  String?
+  additional_town                  String?
+  additional_landmark              String?
+  additional_pincode               String?
+  additional_city                  String?
+  additional_state                 String?
+  additional_no_of_year_residing   String?
+  geo_lat                          String?
+  geo_long                         String?
+  extra_params                     Json?
+  created_at                       DateTime @default(now())
+  applicant_id                     Int?     @unique
+  updated_at                       DateTime @default(now()) @updatedAt
+  bm_status                        Boolean?
+  bm_remarks                       String?
+  address_for_tax_purpose          String?
+  location_type                    String?
+  nationality                      String?  @default("Indian")
+  is_vtc_populate                  Boolean  @default(false)
+}
+
+model WorkIncomeDetail {
+  id                     Int              @id @default(autoincrement())
+  profession             String?
+  company_name           String?
+  salary_per_month       String?
+  pf_uan                 String?
+  no_current_loan        Int?
+  ongoing_emi            String?
+  working_since          String?
+  mode_of_salary         String?
+  flat_no_building_name  String?
+  street_area_locality   String?
+  town                   String?
+  landmark               String?
+  pincode                String?
+  city                   String?
+  state                  String?
+  total_family_number    String?
+  total_household_income String?
+  no_of_dependents       String?
+  geo_lat                String?
+  geo_long               String?
+  extra_params           Json?
+  created_at             DateTime         @default(now())
+  updated_at             DateTime         @default(now()) @updatedAt
+  business_name          String?
+  gst_number             String?
+  industries             String?
+  pention_amount         String?
+  applicant_id           Int?
+  gst_response           Json?
+  is_gst_verified        Boolean          @default(false)
+  form_60_link           String?
+  pan_number             String?
+  udyam_number           String?
+  income_proof           String?
+  bm_status              Boolean?
+  bm_remarks             String?
+  comfortable_emi        String?
+  no_of_employees        String?
+  monthly_income         Int?          @default(0)
+  
+}
+
+model ApplicantDetail {
+  id                                                 Int                @id @default(autoincrement())
+  lead_id                                            Int?
+  applicant_type                                     String?
+  is_primary                                         Boolean            @default(false)
+  first_name                                         String?
+  middle_name                                        String?
+  last_name                                          String?
+  date_of_birth                                      String?
+  mobile_number                                      String?
+  otp                                                Int?
+  otp_send_on                                        DateTime?
+  otp_fail_count                                     Int?
+  otp_fail_release                                   DateTime?
+  otp_meta                                           String?
+  otp_template                                       String?
+  is_mobile_verified                                 Boolean            @default(false)
+  bre_eligibility                                    String?
+  geo_lat                                            String?
+  geo_long                                           String?
+  extra_params                                       Json?
+  created_at                                         DateTime           @default(now())
+  personal_detail                                    Int?               @unique
+  updated_at                                         DateTime           @default(now()) @updatedAt
+  email                                              String?
+  email_otp                                          Int?
+  email_otp_fail_count                               Int?
+  email_otp_fail_release                             DateTime?
+  email_otp_meta                                     String?
+  email_otp_send_on                                  DateTime?
+  email_otp_template                                 String?
+  is_email_verified                                  Boolean            @default(false)
+  existing_customer_DOB                              String?
+  existing_customer_Mobile                           String?
+  existing_customer_Product                          String?
+  existing_customer_address_proof_number             String?
+  existing_customer_current_city                     String?
+  existing_customer_current_flat_no_building_name    String?
+  existing_customer_current_landmark                 String?
+  existing_customer_current_no_of_year_residing      String?
+  existing_customer_current_pincode                  String?
+  existing_customer_current_state                    String?
+  existing_customer_current_street_area_locality     String?
+  existing_customer_current_town                     String?
+  existing_customer_first_name                       String?
+  existing_customer_gender                           String?
+  existing_customer_id_number                        String?
+  existing_customer_id_type                          String?
+  existing_customer_is_existing_customer             String?
+  existing_customer_last_name                        String?
+  existing_customer_middle_name                      String?
+  existing_customer_mother_name                      String?
+  existing_customer_additional_city                  String?
+  existing_customer_additional_flat_no_building_name String?
+  existing_customer_additional_landmark              String?
+  existing_customer_additional_no_of_year_residing   String?
+  existing_customer_additional_pincode               String?
+  existing_customer_additional_state                 String?
+  existing_customer_additional_street_area_locality  String?
+  existing_customer_additional_town                  String?
+  existing_customer_pre_approved_amount              String?
+  existing_customer_selected_address_proof           String?
+  address_detail                                     Int?               @unique
+  banking_detail                                     Int?               @unique
+  work_income_detail                                 Int?               @unique
+  is_deleted                                         Boolean            @default(false)
+  document_meta                                      Json?              @default("{}")
+  penny_drop_response                                Json?
+  bre_101_response                                   Json?
+  existing_customer_father_husband_name              String?
+  facematch_response                                 Json?
+  upi_response                                       Json?
+  whatsApp                                           Boolean            @default(false)
+  faceLivliness_status                               String?
+  fL_Status                                          String?
+  is_ekyc_verified                                   Boolean            @default(false)
+  ekyc_data                                          Json?
+  id_type_ocr_count                                  Json?
+  id_type_ocr_data                                   Json?
+  selected_address_proof_ocr_count                   Json?
+  selected_address_proof_ocr_data                    Json?
+  id_type_ocr_latest                                 String?
+  selected_address_ocr_latest                        String?
+  id_type_ocr_status                                 Boolean?           @default(false)
+  selected_address_ocr_status                        Boolean?           @default(false)
+  ekyc_field_name                                    String?
+  is_locked                                          Boolean            @default(false)
+  locked_at                                          DateTime           @default(now())
+  is_push                                            Boolean            @default(false)
+  service_query_sfdc_submit_pwa                      Json?
+  faceliveness_response                              Json?
+  lt_bre_101_response                                Json?
+  qualifier_field_locked                             Boolean            @default(false)
+  bm_status                                          Boolean?
+  bm_remarks                                         String?
+  upload_bm_remarks                                  String?
+  upload_bm_status                                   Boolean?
+  DeviceCode                                         String?
+  SerialNumber                                       String?
+  UIDtokens                                          String?
+  oldApplicantName                                   String?
+  isApproved                                         Boolean?
+  resumbit_fields                                    Json?
+  aadhar_mobile_registered                           Boolean?
+  aadhar_registered_mobile_number                    String?
+  qualifier_ran                                      Boolean?
+  is_property_owner                                  String?
+  application_form_otp                               Int?
+  application_form_otp_verified                      Boolean?
+  form_html                                          String?
+  selfie_consent                                     Boolean?
+  selfie_consent_at                                  DateTime?          @db.Timestamp(6)
+  lead                                               Lead?              @relation("LeadApplicants", fields: [lead_id], references: [id], onUpdate: NoAction, map: "fk_lead")
+  aadhaar_name                                       String?
+  aadhaar_dob                                        String?
+
+}
+
+model LTCharges {
+  id                                       Int       @id @default(autoincrement())
+  lead_id                                  Int?
+  method                                   String?
+  payable_amount                           Float?
+  mobile_number                            String?
+  status                                   String?
+  payment_link                             String?
+  payment_meta                             Json?
+  error_trace                              String?
+  otp                                      Int?
+  otp_send_on                              DateTime?
+  otp_fail_count                           Int?
+  otp_fail_release                         DateTime?
+  otp_meta                                 String?
+  otp_template                             String?
+  is_mobile_verified                       Boolean   @default(false)
+  extra_params                             Json?
+  created_at                               DateTime  @default(now())
+  qr_code                                  String?
+  updated_at                               DateTime  @default(now()) @updatedAt
+  invoice_number                           String?
+  airpay_verify_amount                     String?
+  airpay_verify_ap_secure_hash             String?
+  airpay_verify_ap_transaction_id          String?
+  airpay_verify_bank_name                  String?
+  airpay_verify_billed_amount              String?
+  airpay_verify_card_country               String?
+  airpay_verify_card_issuer                String?
+  airpay_verify_card_type                  String?
+  airpay_verify_chmod                      String?
+  airpay_verify_conversion_rate            String?
+  airpay_verify_currency_code              String?
+  airpay_verify_custom_var                 String?
+  airpay_verify_customer_email             String?
+  airpay_verify_customer_name              String?
+  airpay_verify_customer_phone             String?
+  airpay_verify_customer_vpa               String?
+  airpay_verify_merchant_name              String?
+  airpay_verify_message                    String?
+  airpay_verify_risk                       String?
+  airpay_verify_rrn                        String?
+  airpay_verify_settlement_date            String?
+  airpay_verify_surcharge                  String?
+  airpay_verify_transaction_payment_status String?
+  airpay_verify_transaction_reason         String?
+  airpay_verify_transaction_status         String?
+  airpay_verify_transaction_time           String?
+  airpay_verify_transaction_type           String?
+  airpay_verify_wallet_balance             String?
+  gateway_name                             String?
+}
+
+model BankingDetails {
+  id                            Int       @id @default(autoincrement())
+  applicant_id                  Int?
+  account_number                String?
+  account_holder_name           String?
+  ifsc_code                     String?
+  account_type                  String?
+  mobile_number                 String?
+  bank_statement_url            String?
+  is_primary                    Boolean   @default(false)
+  error_trace                   String?
+  otp                           Int?
+  otp_send_on                   DateTime?
+  otp_fail_count                Int?
+  otp_fail_release              DateTime?
+  otp_meta                      String?
+  otp_template                  String?
+  is_mobile_verified            Boolean   @default(false)
+  extra_params                  Json?
+  created_at                    DateTime  @default(now())
+  updated_at                    DateTime  @default(now()) @updatedAt
+  penny_drop_response           Json?
+  account_aggregator_response   Json?
+  bank_name                     String?
+  branch_name                   String?
+  entity_type                   String?
+  bank_statement_image          Json?
+  lead_id                       Int?
+  account_aggregator_file_paths Json?
+  bm_status                     Boolean?
+  bm_remarks                    String?
+}
+
+model ReferenceDetails {
+  id                       Int      @id @default(autoincrement())
+  lead_id                  Int?     @unique
+  reference_1_type         String?
+  reference_1_full_name    String?
+  reference_1_phone_number String?
+  reference_1_address      String?
+  reference_1_pincode      String?
+  reference_1_city         String?
+  reference_1_state        String?
+  reference_1_email        String?
+  reference_2_type         String?
+  reference_2_full_name    String?
+  reference_2_phone_number String?
+  reference_2_address      String?
+  reference_2_pincode      String?
+  reference_2_city         String?
+  reference_2_state        String?
+  reference_2_email        String?
+  extra_params             Json?
+  created_at               DateTime @default(now())
+  updated_at               DateTime @default(now()) @updatedAt
+}
+
+model Lead {
+  id                                          Int               @id @default(autoincrement())
+  extra_params                                Json?
+  extra_1                                     String?
+  extra_2                                     String?
+  extra_3                                     String?
+  extra_4                                     String?
+  extra_5                                     String?
+  extra_6                                     String?
+  extra_7                                     String?
+  extra_8                                     String?
+  extra_9                                     String?
+  extra_10                                    String?
+  extra_11                                    String?
+  extra_12                                    String?
+  extra_13                                    String?
+  extra_14                                    String?
+  extra_15                                    String?
+  created_at                                  DateTime          @default(now())
+  updated_at                                  DateTime          @default(now()) @updatedAt
+  applied_amount                              String?
+  lo_branch                                   String?
+  lo_id                                       Int?
+  bre_eligibility                             String?
+  geo_lat                                     String?
+  geo_long                                    String?
+  is_mobile_verified                          Boolean           @default(false)
+  loan_type                                   String?
+  otp                                         Int?
+  otp_fail_count                              Int?
+  otp_fail_release                            DateTime?
+  otp_meta                                    String?
+  otp_send_on                                 DateTime?
+  otp_template                                String?
+  property_type                               String?
+  purpose_of_loan                             String?
+  email_otp                                   Int?
+  email_otp_fail_count                        Int?
+  email_otp_fail_release                      DateTime?
+  email_otp_meta                              String?
+  email_otp_send_on                           DateTime?
+  email_otp_template                          String?
+  is_email_verified                           Boolean           @default(false)
+  is_deleted                                  Boolean           @default(false)
+  bre_101_response                            Json?
+  bre_201_response                            Json?
+  status                                      String?           @default("Lead")
+  sfdc_count                                  Int?              @default(0)
+  sfdc_status                                 String?
+  sfdc_create_cibil_data_api                  Json?
+  sfdc_create_cibil_doc_api                   Json?
+  sfdc_login                                  Json?
+  sfdc_submit_pwa                             Json?
+  sfdc_supportbox_token                       Json?
+  sfdc_upload_document_function               Json?
+  whatsApp                                    Boolean           @default(false)
+  lead_type                                   String?
+  connector_code                              String?
+  salesforce_application_id                   String?
+  case_assign                                 Boolean           @default(false)
+  lead_code                                   String?
+  applicant_type                              String?
+  is_co_applicant_required                    Boolean           @default(false)
+  pushed_at                                   DateTime          @default(now())
+  sfdc_create_highmark_data_api               Json?
+  salesforce_opp_id                           String?
+  service_query_sfdc_submit_pwa               Json?
+  bm_submit                                   Boolean?
+  bm_remarks                                  String?
+  sfdc_service_query_upload_document_function Json?
+  reject_count                                Int?              @default(0)
+  selected_gateway                            String?
+  service_query_raised_date                   DateTime?         @db.Timestamp(6)
+  bm_submit_at                                DateTime?         @db.Timestamp(6)
+  applicantDetails                            ApplicantDetail[] @relation("LeadApplicants")
+
+}
+
+model UploadDocument {
+  id                     Int      @id @default(autoincrement())
+  applicant_id           Int?
+  document_type          String?
+  document_name          String?
+  document_url           String?
+  document_meta          Json?
+  created_at             DateTime @default(now())
+  updated_at             DateTime @default(now()) @updatedAt
+  active                 Boolean  @default(true)
+  order_by               Int?
+  document_fetch_url     String?
+  geo_lat                String?
+  geo_long               String?
+  is_sfdc_pushed         Boolean  @default(false)
+  captureCamera          Boolean  @default(false)
+  document_type_specific String?
+  bm_status              Boolean?
+  bm_remarks             String?
+}
+
+model Maintenanceconfiguration {
+  id         Int      @id @default(autoincrement())
+  date       DateTime @db.Date
+  start_time DateTime @db.Timestamptz(6)
+  end_time   DateTime @db.Timestamptz(6)
+  is_active  Boolean  @default(true)
+  message    String
+}
+
+model FollowUp {
+  id               Int       @id @default(autoincrement())
+  lead_id          Int?
+  lead_name        String?
+  applicant_id     Int?
+  applicant_name   String?
+  follow_up_time   String?
+  follow_up_status String?
+  follow_up_remark String?
+  follow_up_by     String?
+  is_active        Boolean   @default(true)
+  extra_params     Json?
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @default(now()) @updatedAt
+  follow_up_type   String?
+  lo_id            Int?
+  follow_up_date   DateTime?
+}
+
+model OGL {
+  id      Int     @id @default(autoincrement())
+  pincode Int     @unique
+  ogl     Boolean
+}
+
+model StatePin {
+  id            Int     @id @default(autoincrement())
+  state         String
+  district      String
+  city          String
+  pincode       Int     @unique
+  state_code    Int     @default(33)
+  location_type String?
+}
+
+model CompanyList {
+  id         Int     @id @default(autoincrement())
+  name       String?
+  cin_number String?
+  gst_number String?
+  status     String?
+}
+
+model IFSCMaster {
+  id        Int     @id @default(autoincrement())
+  ifsc_code String?
+  name      String?
+  branch    String?
+  bank_logo String?
+  status    Boolean @default(true)
+}
+
+model RoleMaster {
+  id          Int     @id @default(autoincrement())
+  role        String  @unique
+  description String?
+}
+
+model DepartmentMaster {
+  id          Int     @id @default(autoincrement())
+  department  String  @unique
+  description String?
+}
+
+model BranchMaster {
+  id          Int     @id @default(autoincrement())
+  branch      String  @unique
+  description String?
+}
+
+model SMSAPIRequestLog {
+  id                Int                 @id @default(autoincrement())
+  timestamp         DateTime            @default(now())
+  endpoint          String
+  method            String
+  dump              Json?
+  SMSAPIResponseLog SMSAPIResponseLog[]
+}
+
+model SMSAPIResponseLog {
+  id           Int              @id @default(autoincrement())
+  timestamp    DateTime         @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int              @map("request_log_id")
+  requestLog   SMSAPIRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model ExistingCustomerRequestLog {
+  id                          Int                           @id @default(autoincrement())
+  timestamp                   DateTime                      @default(now())
+  endpoint                    String
+  method                      String
+  dump                        Json?
+  ExistingCustomerResponseLog ExistingCustomerResponseLog[]
+}
+
+model ExistingCustomerResponseLog {
+  id           Int                        @id @default(autoincrement())
+  timestamp    DateTime                   @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                        @map("request_log_id")
+  requestLog   ExistingCustomerRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model AirpayRequestLog {
+  id                Int                 @id @default(autoincrement())
+  timestamp         DateTime            @default(now())
+  endpoint          String
+  method            String
+  dump              Json?
+  AirpayResponseLog AirpayResponseLog[]
+}
+
+model AirpayResponseLog {
+  id           Int              @id @default(autoincrement())
+  timestamp    DateTime         @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int              @map("request_log_id")
+  requestLog   AirpayRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model AirpayVerificationRequestLog {
+  id                            Int                             @id @default(autoincrement())
+  timestamp                     DateTime                        @default(now())
+  endpoint                      String
+  method                        String
+  dump                          Json?
+  AirpayVerificationResponseLog AirpayVerificationResponseLog[]
+}
+
+model AirpayVerificationResponseLog {
+  id           Int                          @id @default(autoincrement())
+  timestamp    DateTime                     @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                          @map("request_log_id")
+  requestLog   AirpayVerificationRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model PANRequestLog {
+  id             Int              @id @default(autoincrement())
+  timestamp      DateTime         @default(now())
+  endpoint       String
+  method         String
+  dump           Json?
+  PANResponseLog PANResponseLog[]
+}
+
+model PANResponseLog {
+  id           Int           @id @default(autoincrement())
+  timestamp    DateTime      @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int           @map("request_log_id")
+  requestLog   PANRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model DLRequestLog {
+  id            Int             @id @default(autoincrement())
+  timestamp     DateTime        @default(now())
+  endpoint      String
+  method        String
+  dump          Json?
+  DLResponseLog DLResponseLog[]
+}
+
+model DLResponseLog {
+  id           Int          @id @default(autoincrement())
+  timestamp    DateTime     @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int          @map("request_log_id")
+  requestLog   DLRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model VoterRequestLog {
+  id               Int                @id @default(autoincrement())
+  timestamp        DateTime           @default(now())
+  endpoint         String
+  method           String
+  dump             Json?
+  VoterResponseLog VoterResponseLog[]
+}
+
+model VoterResponseLog {
+  id           Int             @id @default(autoincrement())
+  timestamp    DateTime        @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int             @map("request_log_id")
+  requestLog   VoterRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model UANRequestLog {
+  id             Int              @id @default(autoincrement())
+  timestamp      DateTime         @default(now())
+  endpoint       String
+  method         String
+  dump           Json?
+  UANResponseLog UANResponseLog[]
+}
+
+model UANResponseLog {
+  id           Int           @id @default(autoincrement())
+  timestamp    DateTime      @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int           @map("request_log_id")
+  requestLog   UANRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model GSTRequestLog {
+  id             Int              @id @default(autoincrement())
+  timestamp      DateTime         @default(now())
+  endpoint       String
+  method         String
+  dump           Json?
+  GSTResponseLog GSTResponseLog[]
+}
+
+model GSTResponseLog {
+  id           Int           @id @default(autoincrement())
+  timestamp    DateTime      @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int           @map("request_log_id")
+  requestLog   GSTRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model DedupeRequestLog {
+  id                Int                 @id @default(autoincrement())
+  timestamp         DateTime            @default(now())
+  endpoint          String
+  method            String
+  dump              Json?
+  DedupeResponseLog DedupeResponseLog[]
+}
+
+model DedupeResponseLog {
+  id           Int              @id @default(autoincrement())
+  timestamp    DateTime         @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int              @map("request_log_id")
+  requestLog   DedupeRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model BRE99RequestLog {
+  id               Int                @id @default(autoincrement())
+  timestamp        DateTime           @default(now())
+  endpoint         String
+  method           String
+  dump             Json?
+  BRE99ResponseLog BRE99ResponseLog[]
+}
+
+model BRE99ResponseLog {
+  id           Int             @id @default(autoincrement())
+  timestamp    DateTime        @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int             @map("request_log_id")
+  requestLog   BRE99RequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model CIBILRequestLog {
+  id               Int                @id @default(autoincrement())
+  timestamp        DateTime           @default(now())
+  endpoint         String
+  method           String
+  dump             Json?
+  CIBILResponseLog CIBILResponseLog[]
+}
+
+model CIBILResponseLog {
+  id           Int             @id @default(autoincrement())
+  timestamp    DateTime        @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int             @map("request_log_id")
+  requestLog   CIBILRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model CRIFRequestLog {
+  id              Int               @id @default(autoincrement())
+  timestamp       DateTime          @default(now())
+  endpoint        String
+  method          String
+  dump            Json?
+  CRIFResponseLog CRIFResponseLog[]
+}
+
+model CRIFResponseLog {
+  id           Int            @id @default(autoincrement())
+  timestamp    DateTime       @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int            @map("request_log_id")
+  requestLog   CRIFRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model BRE_101RequestLog {
+  id                 Int                  @id @default(autoincrement())
+  timestamp          DateTime             @default(now())
+  endpoint           String
+  method             String
+  dump               Json?
+  BRE_101ResponseLog BRE_101ResponseLog[]
+}
+
+model BRE_101ResponseLog {
+  id           Int               @id @default(autoincrement())
+  timestamp    DateTime          @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int               @map("request_log_id")
+  requestLog   BRE_101RequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model PennyDropRequestLog {
+  id                   Int                    @id @default(autoincrement())
+  timestamp            DateTime               @default(now())
+  endpoint             String
+  method               String
+  dump                 Json?
+  PennyDropResponseLog PennyDropResponseLog[]
+}
+
+model PennyDropResponseLog {
+  id           Int                 @id @default(autoincrement())
+  timestamp    DateTime            @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                 @map("request_log_id")
+  requestLog   PennyDropRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model AccountAggregatorRequestLog {
+  id                           Int                            @id @default(autoincrement())
+  timestamp                    DateTime                       @default(now())
+  endpoint                     String
+  method                       String
+  dump                         Json?
+  AccountAggregatorResponseLog AccountAggregatorResponseLog[]
+}
+
+model AccountAggregatorResponseLog {
+  id           Int                         @id @default(autoincrement())
+  timestamp    DateTime                    @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                         @map("request_log_id")
+  requestLog   AccountAggregatorRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model Bre201RequestLog {
+  id                Int                 @id @default(autoincrement())
+  timestamp         DateTime            @default(now())
+  endpoint          String
+  method            String
+  dump              Json?
+  Bre201ResponseLog Bre201ResponseLog[]
+}
+
+model Bre201ResponseLog {
+  id           Int              @id @default(autoincrement())
+  timestamp    DateTime         @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int              @map("request_log_id")
+  requestLog   Bre201RequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model AadharMaskRequestLog {
+  id                    Int                     @id @default(autoincrement())
+  timestamp             DateTime                @default(now())
+  endpoint              String
+  method                String
+  dump                  Json?
+  AadharMaskResponseLog AadharMaskResponseLog[]
+}
+
+model AadharMaskResponseLog {
+  id           Int                  @id @default(autoincrement())
+  timestamp    DateTime             @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                  @map("request_log_id")
+  requestLog   AadharMaskRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model FaceMatchRequestLog {
+  id                   Int                    @id @default(autoincrement())
+  timestamp            DateTime               @default(now())
+  endpoint             String
+  method               String
+  dump                 Json?
+  applicant_id         Int
+  FaceMatchResponseLog FaceMatchResponseLog[]
+}
+
+model FaceMatchResponseLog {
+  id           Int                 @id @default(autoincrement())
+  timestamp    DateTime            @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                 @map("request_log_id")
+  applicant_id Int
+  requestLog   FaceMatchRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model UPIVerifyRequestLog {
+  id                   Int                    @id @default(autoincrement())
+  timestamp            DateTime               @default(now())
+  endpoint             String
+  method               String
+  dump                 Json?
+  UPIVerifyResponseLog UPIVerifyResponseLog[]
+}
+
+model UPIVerifyResponseLog {
+  id           Int                 @id @default(autoincrement())
+  timestamp    DateTime            @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                 @map("request_log_id")
+  requestLog   UPIVerifyRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model SFDCRequestLog {
+  id              Int               @id @default(autoincrement())
+  timestamp       DateTime          @default(now())
+  endpoint        String
+  method          String
+  sfdc_api_name   String?
+  dump            Json?
+  SFDCResponseLog SFDCResponseLog[]
+}
+
+model SFDCResponseLog {
+  id            Int            @id @default(autoincrement())
+  timestamp     DateTime       @default(now())
+  endpoint      String
+  method        String
+  sfdc_api_name String?
+  dump          Json?
+  requestLogId  Int            @map("request_log_id")
+  requestLog    SFDCRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model EKYCRequestLog {
+  id              Int               @id @default(autoincrement())
+  timestamp       DateTime          @default(now())
+  endpoint        String
+  method          String
+  dump            Json?
+  EKYCResponseLog EKYCResponseLog[]
+}
+
+model EKYCResponseLog {
+  id           Int            @id @default(autoincrement())
+  timestamp    DateTime       @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int            @map("request_log_id")
+  requestLog   EKYCRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model OCRRequestLog {
+  id             Int              @id @default(autoincrement())
+  timestamp      DateTime         @default(now())
+  endpoint       String
+  method         String
+  dump           Json?
+  OCRResponseLog OCRResponseLog[]
+}
+
+model OCRResponseLog {
+  id           Int           @id @default(autoincrement())
+  timestamp    DateTime      @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int           @map("request_log_id")
+  requestLog   OCRRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model ActivityLogger {
+  id        Int      @id @default(autoincrement())
+  timestamp DateTime @default(now())
+  endpoint  String
+  method    String
+  dump      Json?
+}
+
+model UserLogger {
+  id        Int      @id @default(autoincrement())
+  timestamp DateTime @default(now())
+  endpoint  String
+  method    String
+  dump      Json?
+}
+
+model CoLateralStatePin {
+  id         Int    @id @default(autoincrement())
+  state      String
+  district   String
+  city       String
+  pincode    Int    @unique
+  state_code Int    @default(33)
+}
+
+model AccountBankList {
+  id     Int     @id @default(autoincrement())
+  name   String?
+  status String?
+}
+
+model DSAMaster {
+  id     Int    @id @default(autoincrement())
+  name   String 
+  branch String
+}
+
+model ConnectorMaster {
+  id     Int    @id @default(autoincrement())
+  name   String 
+  branch String
+}
+
+model LoAssignLogger {
+  id            Int      @id @default(autoincrement())
+  current_lo_id String
+  lead_id       Int
+  new_lo_id     String
+  remarks       String
+  createdon     DateTime @default(now())
+}
+
+model LeadSourceMaster {
+  id     Int    @id @default(autoincrement())
+  name   String @unique
+  branch String
+}
+
+model UpdateHistory {
+  id          Int      @id @default(autoincrement())
+  original_id Int?     @default(0)
+  changed_at  DateTime @default(now())
+  user_id     Int?     @default(0)
+  changes     Json?
+  reqChanges  Json?
+  tableName   String?  @default("")
+}
+
+model DMSGetDocRequestLog {
+  id                   Int                    @id @default(autoincrement())
+  timestamp            DateTime               @default(now())
+  endpoint             String
+  method               String
+  dump                 Json?
+  DMSGetDocResponseLog DMSGetDocResponseLog[]
+}
+
+model DMSGetDocResponseLog {
+  id           Int                 @id @default(autoincrement())
+  timestamp    DateTime            @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                 @map("request_log_id")
+  requestLog   DMSGetDocRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model DMSLinkApiRequestLog {
+  id                    Int                     @id @default(autoincrement())
+  timestamp             DateTime                @default(now())
+  endpoint              String
+  method                String
+  dump                  Json?
+  DMSLinkApiResponseLog DMSLinkApiResponseLog[]
+}
+
+model DMSLinkApiResponseLog {
+  id           Int                  @id @default(autoincrement())
+  timestamp    DateTime             @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                  @map("request_log_id")
+  requestLog   DMSLinkApiRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model SourceMapping {
+  id         Int      @id @default(autoincrement())
+  Source1    String   
+  Source2    String?
+  Source3    String?
+  Source4    String?
+  Source5    String?
+  Source6    String?
+  Source7    String?
+  is_active  Boolean  @default(false)
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+}
+
+model BiometricDeviceMaster {
+  id           Int     @id @default(autoincrement())
+  DeviceCode   String?
+  SerialNumber String?
+}
+
+model ApplicantEkycDetail {
+  id               Int      @id @default(autoincrement())
+  applicant_id     Int?
+  ekyc_data        Json?
+  created_at       DateTime @default(now())
+  updated_at       DateTime @default(now()) @updatedAt
+  oldApplicantName String?
+}
+
+model PropertyPapersChecker {
+  id                        Int     @id @default(autoincrement())
+  Authority_Name            String?
+  Property_Category         String
+  Property_Papers           String?
+  Property_Transaction_Type String?
+  Type_of_Property          String?
+  state                     String?
+}
+
+model RemarkLog {
+  id           Int      @id @default(autoincrement())
+  applicantId  Int
+  userId       Int
+  leadId       Int
+  timestamp    DateTime @default(now())
+  remark       String?
+  relatedTable String?
+}
+
+model ThirdPartyApiCollection {
+  id      Int     @id @default(autoincrement())
+  type    String?
+  api_url Json?
+  status  Boolean @default(false)
+  vendor  String?
+  random  Boolean @default(false)
+  type_id Int
+}
+
+model FaceLivenessRequestLog {
+  id                      Int                       @id @default(autoincrement())
+  timestamp               DateTime                  @default(now())
+  endpoint                String
+  method                  String
+  dump                    Json?
+  FaceLivenessResponseLog FaceLivenessResponseLog[]
+}
+
+model FaceLivenessResponseLog {
+  id           Int                    @id @default(autoincrement())
+  timestamp    DateTime               @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int                    @map("request_log_id")
+  requestLog   FaceLivenessRequestLog @relation(fields: [requestLogId], references: [id])
+}
+
+model FaceAuthentication {
+  id            Int       @id @default(autoincrement())
+  applicant_id  Int?
+  mobile_number String?
+  is_ekyc_done  Boolean?
+  createdAt     DateTime? @default(now()) @db.Timestamp(6)
+  response      Json?     @default("{}") @db.Json
+  field_name    String?
+  lead_id       Int?
+  adhaar_number String?
+}
+
+model Incentives {
+  id               Int      @id @default(autoincrement())
+  Employee_code    String
+  Incentive_month  String
+  Incentive_amount Int
+  Year             String
+  Uploaded_at      DateTime @default(now()) @db.Timestamp(6)
+}
+
+model ScoreMeRequestLog {
+  id                Int                   @id @default(autoincrement())
+  timestamp         DateTime              @default(now())
+  endpoint          String
+  method            String
+  dump              Json?
+  applicant_id      Int?                  
+  ScoreMeResponseLog ScoreMeResponseLog[]
+}
+
+model ScoreMeResponseLog {
+  id           Int               @id @default(autoincrement())
+  timestamp    DateTime          @default(now())
+  endpoint     String
+  method       String
+  dump         Json?
+  requestLogId Int               @map("request_log_id")
+  requestLog   ScoreMeRequestLog @relation(fields: [requestLogId], references: [id])
+  applicant_id Int?             
+}
+
+model DocVerifyRequestLog {
+  id                 Int                  @id @default(autoincrement())
+  s3Url              String
+  applicant_id       String?
+  response_body              Json?
+  error_message              Json?
+}
+model Visit {
+
+  id                  Int      @id @default(autoincrement())
+
+  purpose             String
+
+  loan_type           String?
+
+  amount              String?
+
+  full_name           String
+
+  mobile              String
+
+  profession          String?
+
+  company_name        String?
+
+  total_area          String?
+
+  area_unit           String?
+
+  units               String?
+
+  stage_unit          String?
+
+  construction_stage  String?
+
+  other_stage         String?
+
+  place               String
+
+  ap_id               String?
+
+  whatsApp            Boolean   @default(false)
+
+  geo_lat             String?
+
+  geo_long            String?
+
+  follow_up_date      String?
+
+  lo_selfie           String?
+
+  business_name       String?
+
+  visit_outcome       String?
+
+  remarks              String?
+
+  created_at           DateTime @default(now())
+
+  updated_at           DateTime @updatedAt
+
+  lo_id                Int?
+
+  document_meta        Json?              @default("{}")
+
+  is_mobile_verified  Boolean   @default(false)
+
+  is_submitted        Boolean   @default(false)
+
+  otp                 Int?
+
+  otp_send_on         DateTime?
+
+  otp_fail_count      Int?
+
+  otp_fail_release    DateTime?
+
+  otp_meta            String?
+
+  otp_template        String?
+
+}
